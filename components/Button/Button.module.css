@@ -1,6 +1,7 @@
 .button {
-  padding: 12px 89px;
+  padding: 11px 89px;
   background-color: var(--light-blue);
+  border: 1px solid transparent;
   color: #fff;
   border-radius: 12px;
   font-weight: 600;

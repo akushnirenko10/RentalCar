@@ -1,6 +1,13 @@
 .hero {
+  background: #828282;
+}
+
+.inner {
   position: relative;
+  max-width: 1440px;
   height: 700px;
+  margin-left: auto;
+  margin-right: auto;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
