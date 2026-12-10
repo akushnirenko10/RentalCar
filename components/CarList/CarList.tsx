@@ -54,7 +54,9 @@ export default function CarList() {
               <li className={css.detailsItem}>{car.type}</li>
               <li className={css.detailsItem}>{car.mileage} km</li>
             </ul>
-            <Button className={css.button}>Read more</Button>
+            <Button href={`/catalog/${car.id}`} className={css.button}>
+              Read more
+            </Button>
           </li>
         ))}
       </ul>
