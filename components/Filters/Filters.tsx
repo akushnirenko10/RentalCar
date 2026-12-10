@@ -1,8 +1,24 @@
+"use client";
+
+import { getFilters } from "@/lib/api/clientsApi";
+import { useFiltersStore } from "@/lib/store/filtersStore";
+import getPrices from "@/lib/utils";
+import { useQuery } from "@tanstack/react-query";
 import Button from "../Button/Button";
 import Container from "../Container/Container";
 import css from "./Filters.module.css";
 
 export default function Filters() {
+  const setFilters = useFiltersStore((s) => s.setFilters);
+
+  const { data } = useQuery({
+    queryKey: ["filters"],
+    queryFn: getFilters,
+  });
+  console.log(data);
+
+  const prices = data ? getPrices(data.price.min, data.price.max) : [];
+
   return (
     <Container>
       <form>
@@ -10,12 +26,22 @@ export default function Filters() {
           Car brand
           <select name="brand">
             <option value="">Choose a brand</option>
+            {data?.brands.map((brand) => (
+              <option key={brand} value={brand}>
+                {brand}
+              </option>
+            ))}
           </select>
         </label>
         <label>
           Price/ 1 hour
           <select name="price">
             <option value="">Choose a price</option>
+            {prices.map((price) => (
+              <option key={price} value={price}>
+                {price}
+              </option>
+            ))}
           </select>
         </label>
 

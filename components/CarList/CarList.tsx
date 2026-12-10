@@ -6,8 +6,11 @@ import Image from "next/image";
 import Button from "../Button/Button";
 import Container from "../Container/Container";
 import css from "./CarList.module.css";
+import { useFiltersStore } from "@/lib/store/filtersStore";
 
 export default function CarList() {
+  const filters = useFiltersStore((s) => s.filters);
+
   const {
     data,
     isLoading,
@@ -16,8 +19,8 @@ export default function CarList() {
     hasNextPage,
     isFetchingNextPage,
   } = useInfiniteQuery({
-    queryKey: ["cars"],
-    queryFn: ({ pageParam }) => getCars({ page: pageParam }),
+    queryKey: ["cars", filters],
+    queryFn: ({ pageParam }) => getCars({ ...filters, page: pageParam }),
     initialPageParam: 1,
     getNextPageParam: (lastPage, allPages) =>
       allPages.length < lastPage.totalPages ? allPages.length + 1 : undefined,
