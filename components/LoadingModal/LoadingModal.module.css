@@ -1,0 +1,46 @@
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(245, 245, 245, 0.89);
+}
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 96px;
+  max-width: 543px;
+  text-align: center;
+  background-color: var(--white);
+  border-radius: 16px;
+}
+
+.title {
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.33;
+  margin-bottom: 16px;
+}
+
+.subtitle {
+  width: 270px;
+}
+
+.loader {
+  width: 72px;
+  aspect-ratio: 1;
+  border-radius: 100%;
+  border: 6px solid var(--inputs);
+  border-right-color: var(--light-blue);
+  animation: l2 1s infinite linear;
+  margin-bottom: 32px;
+}
+@keyframes l2 {
+  to {
+    transform: rotate(1turn);
+  }
+}

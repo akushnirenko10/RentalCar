@@ -1,25 +1,16 @@
 "use client";
 
-import Select from "react-select";
 import { getFilters } from "@/lib/api/clientsApi";
 import { useFiltersStore } from "@/lib/store/filtersStore";
 import getPrices from "@/lib/utils";
 import { useQuery } from "@tanstack/react-query";
+import Select from "react-select";
 import Container from "../Container/Container";
 import css from "./Filters.module.css";
 import { Option, selectStyles } from "./selectStyles";
-import { useState } from "react";
 
 export default function Filters() {
-  const setFilters = useFiltersStore((s) => s.setFilters);
-  const [brand, setBrand] = useState<Option | null>(null);
-  const [price, setPrice] = useState<Option | null>(null);
-
-  const handleClear = () => {
-    setBrand(null);
-    setPrice(null);
-    setFilters({});
-  };
+  const { draft, setDraft, setFilters, resetFilters } = useFiltersStore();
 
   const { data } = useQuery({
     queryKey: ["filters"],
@@ -31,20 +22,12 @@ export default function Filters() {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    const formData = new FormData(e.currentTarget);
-
-    const brand = formData.get("brand") as string;
-    const price = formData.get("price") as string;
-    const minMileage = formData.get("minMileage") as string;
-    const maxMileage = formData.get("maxMileage") as string;
-
     setFilters({
-      brand: brand || undefined,
-      price: price || undefined,
-      minMileage: minMileage || undefined,
-      maxMileage: maxMileage || undefined,
+      brand: draft.brand?.value || undefined,
+      price: draft.price?.value || undefined,
+      minMileage: draft.minMileage || undefined,
+      maxMileage: draft.maxMileage || undefined,
     });
-    console.log({ brand, price, minMileage, maxMileage });
   };
 
   return (
@@ -63,8 +46,8 @@ export default function Filters() {
             styles={selectStyles}
             isSearchable={false}
             className={css.select}
-            onChange={setBrand}
-            value={brand}
+            onChange={(option) => setDraft({ brand: option })}
+            value={draft.brand}
           />
         </div>
 
@@ -84,8 +67,8 @@ export default function Filters() {
             formatOptionLabel={(option, { context }) =>
               context === "value" ? `To $${option.label}` : option.label
             }
-            onChange={setPrice}
-            value={price}
+            onChange={(option) => setDraft({ price: option })}
+            value={draft.price}
           />
         </div>
 
@@ -98,6 +81,8 @@ export default function Filters() {
               min="0"
               placeholder="From"
               className={css.field}
+              value={draft.minMileage}
+              onChange={(e) => setDraft({ minMileage: e.target.value })}
             />
             <input
               name="maxMileage"
@@ -105,6 +90,8 @@ export default function Filters() {
               min="0"
               placeholder="To"
               className={css.field}
+              value={draft.maxMileage}
+              onChange={(e) => setDraft({ maxMileage: e.target.value })}
             />
           </div>
         </fieldset>
@@ -113,7 +100,7 @@ export default function Filters() {
           <button type="submit" className={css.search}>
             Search
           </button>
-          <button type="reset" className={css.clear} onClick={handleClear}>
+          <button type="reset" className={css.clear} onClick={resetFilters}>
             Clear filters
           </button>
         </div>
