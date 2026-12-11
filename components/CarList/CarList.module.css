@@ -1,5 +1,6 @@
 .wrapper {
   position: relative;
+  min-height: 500px;
 }
 
 .list {
