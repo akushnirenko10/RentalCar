@@ -62,7 +62,7 @@ export default async function CarDetails({ params }: CarDetailsProps) {
           </p>
           <p className={css.price}>${car.rentalPrice}</p>
           <p className={css.description}>{car.description}</p>
-          <h3 className={css.subtitle}>Rental items: </h3>
+          <h2 className={css.subtitle}>Rental items: </h2>
           <ul className={css.list}>
             {car.rentalConditions.map((condition) => (
               <li key={condition} className={css.item}>
@@ -71,7 +71,7 @@ export default async function CarDetails({ params }: CarDetailsProps) {
             ))}
           </ul>
 
-          <h3 className={css.subtitle}>Car items:</h3>
+          <h2 className={css.subtitle}>Car items:</h2>
           <ul className={css.list}>
             <li className={css.item}>
               <BsCalendar4Week />
@@ -92,7 +92,7 @@ export default async function CarDetails({ params }: CarDetailsProps) {
               <PiRoadHorizon /> Mileage: {car.mileage} km
             </li>
           </ul>
-          <h3 className={css.subtitle}>Features</h3>
+          <h2 className={css.subtitle}>Features</h2>
           <ul className={css.list}>
             {car.features.map((feature) => (
               <li key={feature} className={css.item}>
