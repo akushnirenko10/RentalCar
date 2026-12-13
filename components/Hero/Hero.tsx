@@ -11,7 +11,8 @@ export default function Hero() {
           src={hero}
           alt="hero"
           fill
-          preload
+          loading="eager"
+          fetchPriority="high"
           sizes="(min-width: 1440px) 1440px, 100vw"
           className={css.img}
         />
