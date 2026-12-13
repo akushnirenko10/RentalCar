@@ -58,7 +58,6 @@ export default function CarList() {
                 </ul>
                 <Button
                   target="_blank"
-                  rel="noopener noreferrer"
                   href={`/catalog/${car.id}`}
                   className={css.button}
                 >
