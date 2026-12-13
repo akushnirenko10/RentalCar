@@ -1,11 +1,11 @@
+import { BookCarBody } from "@/types/booking";
 import { Car, CarResponse } from "@/types/car";
 import { CarFilters, Filters } from "@/types/filters";
 import axios from "axios";
 import { CARS_PER_PAGE } from "../constants";
-import { BookCarBody } from "@/types/booking";
 
 const carsApi = axios.create({
-  baseURL: "/api",
+  baseURL: process.env.NEXT_PUBLIC_API_URL + "/api",
 });
 
 interface GetCarsParams {
