@@ -78,7 +78,7 @@
   cursor: pointer;
 }
 
-.loadMore {
+.loadMore.loadMore {
   display: block;
   margin-right: auto;
   margin-left: auto;
@@ -90,7 +90,7 @@
   cursor: pointer;
 }
 
-.loadMore:hover {
+.loadMore.loadMore:hover {
   background-color: transparent;
   border: 1px solid var(--dark-blue);
 }
