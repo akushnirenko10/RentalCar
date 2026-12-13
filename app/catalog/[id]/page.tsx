@@ -20,7 +20,7 @@ export async function generateMetadata({
   params,
 }: CarDetailsProps): Promise<Metadata> {
   const { id } = await params;
-  const car = await getSingleCar(id);
+  const car = await getSingleCar(id).catch(() => null);
   if (!car) return { title: "Page not found | RentalCar" };
 
   return {
