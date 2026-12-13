@@ -7,3 +7,9 @@ export interface BookingRequest {
 export interface BookingResponse {
   message: string;
 }
+
+export interface BookCarBody {
+  name: string;
+  email: string;
+  comment: string;
+}

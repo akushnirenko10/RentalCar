@@ -1,0 +1,142 @@
+.wrapper {
+  border-radius: 16px;
+  padding: 32px;
+  background-color: var(--white);
+}
+
+.title {
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-weight: 500;
+  color: var(--gray);
+  margin-bottom: 24px;
+}
+
+.field {
+  display: block;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.field:last-of-type {
+  margin-bottom: 24px;
+}
+
+.field:has(.error) .input {
+  background-color: #fbdde0;
+  border-color: var(--error);
+}
+
+.field:has(.error) .label {
+  color: var(--error);
+  background-color: #fbdde0;
+}
+
+.input {
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.25;
+  color: var(--main);
+  display: block;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 12px 20px;
+  width: 576px;
+  height: 48px;
+  background-color: var(--inputs);
+  resize: none;
+}
+
+.input::placeholder {
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.25;
+  color: var(--gray);
+}
+
+.textarea {
+  display: block;
+  height: 88px;
+}
+
+.label {
+  position: absolute;
+  top: -9px;
+  left: 16px;
+  padding: 0 8px;
+  background-color: var(--inputs);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--gray);
+  opacity: 0;
+  pointer-events: none;
+  border-radius: 8px;
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease,
+    color 200ms ease,
+    background-color 200ms ease;
+}
+
+.input:focus ~ .label,
+.input:not(:placeholder-shown) ~ .label {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.input:focus::placeholder {
+  color: transparent;
+}
+
+.error {
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.33;
+  color: var(--error);
+  display: block;
+  margin-top: 4px;
+}
+
+.send {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.25;
+  color: var(--white);
+  border: none;
+  border-radius: 12px;
+  padding: 12px 99px;
+  width: 576px;
+  height: 44px;
+  background-color: var(--light-blue);
+  cursor: pointer;
+  transition: background-color 250ms linear;
+}
+
+.send:hover {
+  background-color: var(--dark-blue);
+}
+
+.errorIcon {
+  display: none;
+  position: absolute;
+  right: 16px;
+  top: 37%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  color: var(--error);
+  pointer-events: none;
+}
+
+.field:has(.error) .errorIcon {
+  display: block;
+}
+
+.field:has(.error) .input {
+  padding-right: 52px;
+}

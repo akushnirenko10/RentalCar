@@ -1,7 +1,8 @@
-import { CarResponse } from "@/types/car";
+import { Car, CarResponse } from "@/types/car";
 import { CarFilters, Filters } from "@/types/filters";
 import axios from "axios";
 import { CARS_PER_PAGE } from "../constants";
+import { BookCarBody } from "@/types/booking";
 
 const carsApi = axios.create({
   baseURL: "http://localhost:3000/api",
@@ -30,5 +31,22 @@ export async function getCars({
 
 export async function getFilters() {
   const { data } = await carsApi.get<Filters>("/cars/filters");
+  return data;
+}
+
+export async function getSingleCar(id: string) {
+  const { data } = await carsApi.get<Car>(`/cars/${id}`);
+  return data;
+}
+
+interface BookCarResponse {
+  message: string;
+}
+
+export async function bookCar(carId: string, body: BookCarBody) {
+  const { data } = await carsApi.post<BookCarResponse>(
+    `/cars/${carId}/booking-requests`,
+    body,
+  );
   return data;
 }
