@@ -9,6 +9,10 @@
   margin-bottom: 32px;
 }
 
+.inner {
+  order: -1;
+}
+
 .detailsWrapper {
   text-align: left;
   width: 100%;

@@ -51,21 +51,11 @@ export default async function CarDetails({ params }: CarDetailsProps) {
   return (
     <Container>
       <div className={css.wrapper}>
-        <div className={css.inner}>
-          <Image
-            src={car.img}
-            alt={`${car.brand} ${car.model}`}
-            width={640}
-            height={512}
-            className={css.img}
-          />
-          <BookingForm carId={id} />
-        </div>
         <div className={css.detailsWrapper}>
-          <h2 className={css.title}>
+          <h1 className={css.title}>
             {car.brand} {car.model}, {car.year}
             <span className={css.article}>Article: {getArticle(car.img)}</span>
-          </h2>
+          </h1>
           <p className={css.location}>
             <IoLocationOutline />
             {car.location.city}, {car.location.country}
@@ -111,6 +101,16 @@ export default async function CarDetails({ params }: CarDetailsProps) {
               </li>
             ))}
           </ul>
+        </div>
+        <div className={css.inner}>
+          <Image
+            src={car.img}
+            alt={`${car.brand} ${car.model}`}
+            width={640}
+            height={512}
+            className={css.img}
+          />
+          <BookingForm carId={id} />
         </div>
       </div>
     </Container>

@@ -8,9 +8,15 @@ import Select from "react-select";
 import Container from "../Container/Container";
 import css from "./Filters.module.css";
 import { Option, selectStyles } from "./selectStyles";
+import { useSyncExternalStore } from "react";
 
 export default function Filters() {
   const { draft, setDraft, setFilters, resetFilters } = useFiltersStore();
+  const isClient = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
 
   const { data } = useQuery({
     queryKey: ["filters"],
@@ -35,41 +41,45 @@ export default function Filters() {
       <form className={css.form} onSubmit={handleSubmit}>
         <div className={css.label}>
           Car brand
-          <Select<Option, false>
-            instanceId="brand"
-            name="brand"
-            placeholder="Choose a brand"
-            options={data?.brands.map((brand) => ({
-              value: brand,
-              label: brand,
-            }))}
-            styles={selectStyles}
-            isSearchable={false}
-            className={css.select}
-            onChange={(option) => setDraft({ brand: option })}
-            value={draft.brand}
-          />
+          {isClient && (
+            <Select<Option, false>
+              instanceId="brand"
+              name="brand"
+              placeholder="Choose a brand"
+              options={data?.brands.map((brand) => ({
+                value: brand,
+                label: brand,
+              }))}
+              styles={selectStyles}
+              isSearchable={false}
+              className={css.select}
+              onChange={(option) => setDraft({ brand: option })}
+              value={draft.brand}
+            />
+          )}
         </div>
 
         <div className={css.label}>
           Price/ 1 hour
-          <Select<Option, false>
-            instanceId="price"
-            name="price"
-            placeholder="Choose a price"
-            options={prices.map((price) => ({
-              value: String(price),
-              label: String(price),
-            }))}
-            styles={selectStyles}
-            isSearchable={false}
-            className={css.select}
-            formatOptionLabel={(option, { context }) =>
-              context === "value" ? `To $${option.label}` : option.label
-            }
-            onChange={(option) => setDraft({ price: option })}
-            value={draft.price}
-          />
+          {isClient && (
+            <Select<Option, false>
+              instanceId="price"
+              name="price"
+              placeholder="Choose a price"
+              options={prices.map((price) => ({
+                value: String(price),
+                label: String(price),
+              }))}
+              styles={selectStyles}
+              isSearchable={false}
+              className={css.select}
+              formatOptionLabel={(option, { context }) =>
+                context === "value" ? `To $${option.label}` : option.label
+              }
+              onChange={(option) => setDraft({ price: option })}
+              value={draft.price}
+            />
+          )}
         </div>
 
         <fieldset className={css.mileage}>

@@ -75,6 +75,7 @@
   color: var(--gray);
   opacity: 0;
   pointer-events: none;
+  min-height: 68px;
   border-radius: 8px;
   transition:
     opacity 200ms ease,
