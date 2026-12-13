@@ -5,7 +5,9 @@ import { CARS_PER_PAGE } from "../constants";
 import { BookCarBody } from "@/types/booking";
 
 const carsApi = axios.create({
-  baseURL: "http://localhost:3000/api",
+  baseURL: process.env.NEXT_PUBLIC_SITE_URL
+    ? `${process.env.NEXT_PUBLIC_SITE_URL}/api`
+    : "http://localhost:3000/api",
 });
 
 interface GetCarsParams {
