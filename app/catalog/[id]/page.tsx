@@ -1,6 +1,7 @@
 import BookingForm from "@/components/BookingForm/BookingForm";
 import Container from "@/components/Container/Container";
 import { getSingleCar } from "@/lib/api/clientsApi";
+import { Metadata } from "next";
 import Image from "next/image";
 import { BsCalendar4Week, BsFuelPump } from "react-icons/bs";
 import { FaCar } from "react-icons/fa";
@@ -12,6 +13,29 @@ import css from "./CarDetails.module.css";
 
 interface CarDetailsProps {
   params: Promise<{ id: string }>;
+}
+
+export async function generateMetadata({
+  params,
+}: CarDetailsProps): Promise<Metadata> {
+  const { id } = await params;
+  const car = await getSingleCar(id);
+
+  return {
+    title: `${car.brand} ${car.model} | RentalCar`,
+    description: car.description,
+    openGraph: {
+      title: `${car.brand} ${car.model} | RentalCar`,
+      description: car.description,
+      images: [car.img],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${car.brand} ${car.model} | RentalCar`,
+      description: car.description,
+      images: [car.img],
+    },
+  };
 }
 
 export default async function CarDetails({ params }: CarDetailsProps) {

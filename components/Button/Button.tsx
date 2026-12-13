@@ -6,11 +6,13 @@ interface ButtonProps {
   href?: string;
   onClick?: () => void;
   className?: string;
+  target?: React.HTMLAttributeAnchorTarget;
 }
 
 export default function Button({
   children,
   href,
+  target,
   onClick,
   className,
 }: ButtonProps) {
@@ -18,7 +20,12 @@ export default function Button({
 
   if (href) {
     return (
-      <Link href={href} className={classes}>
+      <Link
+        target={target}
+        rel={target === "_blank" ? "noopener noreferrer" : undefined}
+        href={href}
+        className={classes}
+      >
         {children}
       </Link>
     );

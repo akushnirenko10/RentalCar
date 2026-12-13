@@ -140,3 +140,34 @@
 .field:has(.error) .input {
   padding-right: 52px;
 }
+
+/* планшет */
+@media (max-width: 1279px) {
+  .wrapper {
+    width: 100%;
+  }
+
+  .input,
+  .send {
+    width: 100%;
+  }
+}
+
+/* телефон */
+@media (max-width: 767px) {
+  .wrapper {
+    padding: 24px 16px;
+  }
+
+  .title {
+    font-size: 18px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+  }
+
+  .send {
+    padding: 12px 16px;
+  }
+}

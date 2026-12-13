@@ -14,3 +14,10 @@
 .button:hover {
   background-color: var(--dark-blue);
 }
+
+@media (max-width: 767px) {
+  .button {
+    padding: 11px 24px;
+    min-width: 200px;
+  }
+}

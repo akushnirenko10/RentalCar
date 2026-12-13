@@ -56,7 +56,12 @@ export default function CarList() {
                   <li className={css.detailsItem}>{car.type}</li>
                   <li className={css.detailsItem}>{car.mileage} km</li>
                 </ul>
-                <Button href={`/catalog/${car.id}`} className={css.button}>
+                <Button
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href={`/catalog/${car.id}`}
+                  className={css.button}
+                >
                   Read more
                 </Button>
               </li>

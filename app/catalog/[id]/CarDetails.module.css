@@ -75,3 +75,68 @@
 .item:last-of-type {
   margin-bottom: 0;
 }
+
+/* планшет */
+@media (max-width: 1279px) {
+  .wrapper {
+    flex-direction: column;
+    align-items: center;
+    padding-top: 40px;
+  }
+
+  .inner,
+  .detailsWrapper {
+    width: 100%;
+    max-width: 704px;
+  }
+
+  .img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  .description {
+    margin-bottom: 40px;
+  }
+}
+
+/* телефон */
+@media (max-width: 767px) {
+  .wrapper {
+    padding-top: 24px;
+    gap: 24px;
+  }
+
+  .img {
+    margin-bottom: 24px;
+  }
+
+  .detailsWrapper {
+    padding: 24px 16px;
+  }
+
+  .title {
+    font-size: 20px;
+  }
+
+  .article {
+    display: block;
+    margin: 4px 0 0;
+    font-size: 14px;
+  }
+
+  .price {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+
+  .description {
+    margin-bottom: 32px;
+  }
+
+  .subtitle {
+    font-size: 18px;
+  }
+}
