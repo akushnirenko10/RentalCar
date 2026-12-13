@@ -10,6 +10,7 @@ import { FiSettings } from "react-icons/fi";
 import { IoLocationOutline } from "react-icons/io5";
 import { PiRoadHorizon } from "react-icons/pi";
 import css from "./CarDetails.module.css";
+import NotFound from "@/app/not-found";
 
 interface CarDetailsProps {
   params: Promise<{ id: string }>;
@@ -20,6 +21,7 @@ export async function generateMetadata({
 }: CarDetailsProps): Promise<Metadata> {
   const { id } = await params;
   const car = await getSingleCar(id);
+  if (!car) return { title: "Page not found | RentalCar" };
 
   return {
     title: `${car.brand} ${car.model} | RentalCar`,
@@ -41,7 +43,9 @@ export async function generateMetadata({
 export default async function CarDetails({ params }: CarDetailsProps) {
   const { id } = await params;
 
-  const car = await getSingleCar(id);
+  const car = await getSingleCar(id).catch(() => null);
+
+  if (!car) return <NotFound />;
   const getArticle = (img: string): string => img.match(/\/(\d+)-/)?.[1] ?? "";
 
   return (
